@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Input } from "@/components/ui/input";
 
 type Props = {
   value: string;
@@ -16,22 +15,22 @@ export function SearchBar({ value, onDebouncedChange, delayMs = 200 }: Props) {
   }, [local, onDebouncedChange, delayMs]);
 
   return (
-    <div className="relative">
-      <Input
-        value={local}
-        onChange={(e) => setLocal(e.target.value)}
-        placeholder="Search past questions…"
-        className="border-white/10 bg-black/40 pl-9 text-zinc-100 placeholder:text-zinc-500"
-        spellCheck={false}
-        autoComplete="off"
-        aria-label="Search past questions"
-      />
+    <div className="group relative">
       <span
         aria-hidden
-        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500"
+        className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 transition group-focus-within:text-zinc-300"
       >
         ⌕
       </span>
+      <input
+        value={local}
+        onChange={(e) => setLocal(e.target.value)}
+        placeholder="Search every question…"
+        spellCheck={false}
+        autoComplete="off"
+        aria-label="Search past questions"
+        className="h-12 w-full rounded-2xl border border-white/[0.08] bg-white/[0.03] pl-11 pr-4 text-[15px] text-zinc-100 placeholder:text-zinc-500 transition focus:border-white/20 focus:bg-white/[0.05] focus:outline-none"
+      />
     </div>
   );
 }

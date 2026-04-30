@@ -1,7 +1,6 @@
 "use client";
 import useSWR from "swr";
 import { fetcher } from "@/lib/fetcher";
-import { Badge } from "@/components/ui/badge";
 import type { Profile } from "@/lib/types";
 
 export function StreakBadge() {
@@ -12,8 +11,10 @@ export function StreakBadge() {
   const streak = data?.profile?.current_streak ?? 0;
   if (streak <= 0) return null;
   return (
-    <Badge variant="secondary" className="bg-amber-500/15 text-amber-300 border border-amber-500/30">
-      🔥 {streak}-day streak
-    </Badge>
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-500/10 px-3 py-1 text-[12px] font-medium text-amber-200">
+      <span aria-hidden>✦</span>
+      <span className="tabular">{streak}</span>
+      <span className="text-amber-200/70">day streak</span>
+    </span>
   );
 }
