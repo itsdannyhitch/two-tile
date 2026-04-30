@@ -145,25 +145,37 @@ export default function GlobeViz({ stats, myAnswer, myCountry }: Props) {
       ref={containerRef}
       role="img"
       aria-label={`Globe showing ${stats.total_yes} Yes and ${stats.total_no} No answers worldwide`}
-      className="relative h-[420px] w-full overflow-hidden rounded-xl border border-white/10 bg-gradient-to-b from-zinc-950 to-black sm:h-[520px]"
+      className="relative h-[420px] w-full overflow-hidden rounded-3xl border border-white/[0.06] bg-gradient-to-b from-[#0a0a0c] via-[#070708] to-[#040405] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)] sm:h-[560px]"
     >
-      {/* Score readout */}
-      <div className="pointer-events-none absolute left-3 top-3 flex flex-col gap-1">
-        <div className="rounded-md bg-black/60 px-3 py-1.5 text-xs text-zinc-100 ring-1 ring-white/10 backdrop-blur">
-          <span className="text-emerald-400">Yes</span>{" "}
-          <span className="font-semibold tabular-nums">
-            {stats.total_yes.toLocaleString()}
-          </span>{" "}
-          <span className="mx-1 text-zinc-600">|</span>
-          <span className="text-rose-400">No</span>{" "}
-          <span className="font-semibold tabular-nums">
-            {stats.total_no.toLocaleString()}
+      {/* Top-left score readout */}
+      <div className="pointer-events-none absolute left-4 top-4 flex flex-col gap-1.5">
+        <div className="flex items-center gap-3 rounded-xl border border-white/[0.08] bg-black/45 px-3.5 py-2 text-[13px] text-zinc-100 backdrop-blur-md">
+          <span className="inline-flex items-center gap-1.5">
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            <span className="text-zinc-400">Yes</span>
+            <span className="tabular font-medium text-zinc-50">
+              {stats.total_yes.toLocaleString()}
+            </span>
+          </span>
+          <span aria-hidden className="h-3 w-px bg-white/10" />
+          <span className="inline-flex items-center gap-1.5">
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-rose-400" />
+            <span className="text-zinc-400">No</span>
+            <span className="tabular font-medium text-zinc-50">
+              {stats.total_no.toLocaleString()}
+            </span>
           </span>
         </div>
         {myAnswer != null && (
-          <div className="rounded-md bg-black/60 px-3 py-1 text-[11px] text-zinc-300 ring-1 ring-white/10 backdrop-blur">
+          <div className="rounded-xl border border-white/[0.08] bg-black/45 px-3 py-1.5 text-[11px] tracking-wide text-zinc-400 backdrop-blur-md">
             you answered{" "}
-            <span className={myAnswer ? "text-emerald-300" : "text-rose-300"}>
+            <span
+              className={
+                myAnswer
+                  ? "font-medium text-emerald-300"
+                  : "font-medium text-rose-300"
+              }
+            >
               {myAnswer ? "Yes" : "No"}
             </span>
           </div>

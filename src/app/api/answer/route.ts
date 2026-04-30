@@ -25,14 +25,11 @@ export async function POST(req: Request) {
   const supabase = await getSupabaseRouteClient();
   if (!supabase) return error("Backend not configured", 503);
 
-  // Ensure an anonymous session exists for this visitor.
+  // Require an authenticated session — the home page redirects unauth'd
+  // users to /signin so this is just defense-in-depth.
   const { data: userRes } = await supabase.auth.getUser();
-  let user = userRes.user;
-  if (!user) {
-    const { data: signed, error: signErr } = await supabase.auth.signInAnonymously();
-    if (signErr || !signed.user) return error("Could not create anonymous session", 500);
-    user = signed.user;
-  }
+  const user = userRes.user;
+  if (!user) return error("Sign in required", 401);
 
   const userRl = await checkRateLimit("answer", `user:${user.id}`);
   if (!userRl.success) return tooManyRequests(userRl.reset);

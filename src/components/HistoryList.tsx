@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef } from "react";
 import useSWRInfinite from "swr/infinite";
-import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { fetcher } from "@/lib/fetcher";
 import type { HistoryItem, Paginated } from "@/lib/types";
@@ -13,9 +12,7 @@ function getKey(index: number, prev: Paginated<HistoryItem> | null) {
   return null;
 }
 
-type Props = {
-  query: string;
-};
+type Props = { query: string };
 
 export function HistoryList({ query }: Props) {
   const { data, size, setSize, isLoading, isValidating } = useSWRInfinite<
@@ -37,9 +34,8 @@ export function HistoryList({ query }: Props) {
 
   const hasMore = data?.[data.length - 1]?.next_cursor != null;
 
-  // Prefetch next page when the sentinel near the bottom enters the
-  // viewport. rootMargin is set generously so we fire BEFORE the user
-  // actually reaches it ("ahead of scroll" prefetch).
+  // Prefetch next page when sentinel enters the viewport. 800px rootMargin
+  // means we fire before the user reaches the bottom ("ahead of scroll").
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     if (!sentinelRef.current || !hasMore) return;
@@ -70,11 +66,9 @@ export function HistoryList({ query }: Props) {
 
   if (!isLoading && items.length === 0) {
     return (
-      <Card className="border-white/10 bg-zinc-950/70">
-        <CardContent className="py-10 text-center text-sm text-zinc-400">
-          No matching questions yet.
-        </CardContent>
-      </Card>
+      <div className="glass rounded-3xl py-14 text-center text-sm text-zinc-400">
+        No matching questions yet.
+      </div>
     );
   }
 
@@ -89,7 +83,7 @@ export function HistoryList({ query }: Props) {
         </div>
       )}
       {!hasMore && items.length > 0 && (
-        <p className="py-6 text-center text-xs text-zinc-500">
+        <p className="py-7 text-center text-[12px] text-zinc-500">
           You&apos;ve reached the beginning.
         </p>
       )}
@@ -101,53 +95,60 @@ function HistoryRow({ item }: { item: HistoryItem }) {
   const total = item.total_yes + item.total_no;
   const yesPct = total === 0 ? 0 : Math.round((item.total_yes / total) * 100);
   return (
-    <Card className="border-white/10 bg-zinc-950/70">
-      <CardContent className="space-y-3 p-5">
+    <div className="group rounded-2xl border border-white/[0.06] bg-white/[0.02] p-5 transition hover:border-white/[0.12] hover:bg-white/[0.04]">
+      <div className="space-y-3">
         <div className="flex items-center justify-between gap-3">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+          <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-zinc-500">
             {item.date}
           </span>
           {item.my_answer != null && (
             <span
               className={
-                "rounded-full px-2 py-0.5 text-[11px] font-medium " +
+                "rounded-full border px-2.5 py-0.5 text-[10.5px] font-medium tracking-wide " +
                 (item.my_answer
-                  ? "bg-emerald-500/15 text-emerald-300"
-                  : "bg-rose-500/15 text-rose-300")
+                  ? "border-emerald-400/25 bg-emerald-500/10 text-emerald-300"
+                  : "border-rose-400/25 bg-rose-500/10 text-rose-300")
               }
             >
               you · {item.my_answer ? "Yes" : "No"}
             </span>
           )}
         </div>
-        <p className="text-balance text-base text-zinc-100">{item.question_text}</p>
+        <p className="text-balance text-[15px] leading-snug text-zinc-100">
+          {item.question_text}
+        </p>
         {total > 0 && (
-          <div className="flex items-center gap-3 text-xs text-zinc-400">
-            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-rose-500/20">
+          <div className="flex items-center gap-3 text-[12px] text-zinc-400">
+            <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-rose-500/15">
               <div
-                className="h-full bg-emerald-500/70"
+                className="h-full bg-gradient-to-r from-emerald-400/80 to-emerald-500/80"
                 style={{ width: `${yesPct}%` }}
                 aria-hidden
               />
             </div>
-            <span className="tabular-nums">
+            <span className="tabular text-zinc-500">
               {yesPct}% Yes · {total.toLocaleString()} answers
             </span>
           </div>
         )}
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }
 
 function HistorySkeleton({ compact = false }: { compact?: boolean }) {
   return (
-    <Card className="border-white/10 bg-zinc-950/70">
-      <CardContent className={compact ? "space-y-2 p-3" : "space-y-3 p-5"}>
-        <Skeleton className="h-3 w-20 bg-white/5" />
-        <Skeleton className="h-5 w-3/4 bg-white/5" />
-        <Skeleton className="h-1.5 w-full bg-white/5" />
-      </CardContent>
-    </Card>
+    <div
+      className={
+        "rounded-2xl border border-white/[0.05] bg-white/[0.015] " +
+        (compact ? "p-3" : "p-5")
+      }
+    >
+      <div className="space-y-3">
+        <Skeleton className="h-3 w-20 bg-white/[0.04]" />
+        <Skeleton className="h-5 w-3/4 bg-white/[0.04]" />
+        <Skeleton className="h-1.5 w-full bg-white/[0.04]" />
+      </div>
+    </div>
   );
 }
