@@ -1,7 +1,9 @@
 -- Two-Tile schema
 -- Run with: supabase db push, or paste into Supabase SQL editor.
 
+-- Extensions must be created BEFORE any object that depends on them.
 create extension if not exists pgcrypto;
+create extension if not exists pg_trgm;
 
 -- 1. Question bank
 create table if not exists public.questions (
@@ -13,8 +15,6 @@ create table if not exists public.questions (
 
 create index if not exists questions_text_trgm_idx
   on public.questions using gin (text gin_trgm_ops);
--- Note: trigram index requires pg_trgm.
-create extension if not exists pg_trgm;
 
 -- 2. Which question runs on which date (UTC). Lazily populated.
 create table if not exists public.daily_questions (
